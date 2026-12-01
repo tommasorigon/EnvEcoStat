@@ -20,7 +20,7 @@ fit <- lm(ideology ~ race, data = Polid)
 coef(fit) # Differences from the reference category, black
 
 # 3 --------------------------------------------------------------------
-anova(fit) # F = 9.62, P-value 0.00007: the three means are not all equal
+summary(fit) # Last line: F = 9.62, P-value 0.00007: the three means are not all equal
 
 # 4 --------------------------------------------------------------------
 # The largest difference between the means is about 0.35 points on a scale

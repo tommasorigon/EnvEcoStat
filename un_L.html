@@ -159,7 +159,7 @@ window.Quarto = {
   <li><a href="#adjusting-for-the-size" id="toc-adjusting-for-the-size" class="nav-link" data-scroll-target="#adjusting-for-the-size">Adjusting for the size</a></li>
   <li><a href="#diagnostic-plots-for-the-houses-data" id="toc-diagnostic-plots-for-the-houses-data" class="nav-link" data-scroll-target="#diagnostic-plots-for-the-houses-data">Diagnostic plots for the <code>Houses</code> data</a></li>
   <li><a href="#comparing-three-groups" id="toc-comparing-three-groups" class="nav-link" data-scroll-target="#comparing-three-groups">Comparing three groups</a></li>
-  <li><a href="#the-analysis-of-variance" id="toc-the-analysis-of-variance" class="nav-link" data-scroll-target="#the-analysis-of-variance">The analysis of variance</a></li>
+  <li><a href="#the-f-test" id="toc-the-f-test" class="nav-link" data-scroll-target="#the-f-test">The F test</a></li>
   <li><a href="#adjusting-for-education" id="toc-adjusting-for-education" class="nav-link" data-scroll-target="#adjusting-for-education">Adjusting for education</a></li>
   <li><a href="#diagnostic-plots-for-the-income-data" id="toc-diagnostic-plots-for-the-income-data" class="nav-link" data-scroll-target="#diagnostic-plots-for-the-income-data">Diagnostic plots for the <code>Income</code> data</a></li>
   </ul>
@@ -209,7 +209,7 @@ window.Quarto = {
 <li>A qualitative explanatory variable in a linear model</li>
 <li>Indicator variables and reference category</li>
 <li>Adjusting for a confounding variable</li>
-<li>Comparing several groups: the analysis of variance (ANOVA)</li>
+<li>The F test for a qualitative variable</li>
 </ul>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -438,35 +438,19 @@ F-statistic: 4.244 on 2 and 77 DF,  p-value: 0.01784</code></pre>
 </div>
 </div>
 </section>
-<section id="the-analysis-of-variance" class="level2">
-<h2 class="anchored" data-anchor-id="the-analysis-of-variance">The analysis of variance</h2>
-<p>The three groups have the same mean if <span class="math inline">H_0: \mu_B = \mu_H = \mu_W</span>, that is, if <span class="math inline">H_0: \beta_1 = \beta_2 = 0</span>. This is exactly the hypothesis of the <span class="orange">F test</span> in the last line of <code>summary(fit_race)</code>, also obtained with the command <code>anova</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_race)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Analysis of Variance Table
-
-Response: income
-          Df  Sum Sq Mean Sq F value  Pr(&gt;F)  
-race       2  3352.5 1676.24  4.2444 0.01784 *
-Residuals 77 30409.5  394.93                  
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-<p>This table is called <span class="blue">analysis of variance</span> (ANOVA), because the test compares two sources of variability:</p>
-<ul>
-<li>the row <code>race</code> measures the variability <span class="orange">between</span> the groups, that is, how far the three sample means are from each other;</li>
-<li>the row <code>Residuals</code> measures the variability <span class="blue">within</span> the groups. Its <code>Mean Sq</code> is <span class="math inline">s^2</span>, the estimate of <span class="math inline">\sigma^2</span>, with <span class="math inline">n - 3 = 77</span> degrees of freedom.</li>
-</ul>
-<p>The <code>F value</code> is the ratio of the two <code>Mean Sq</code>, <span class="math inline">1676.24 / 394.93 = 4.24</span>. The P-value is <span class="math inline">0.018</span>: there is evidence that <span class="orange">at least two</span> mean incomes differ. In the table <code>Coefficients</code> of <code>summary(fit_race)</code>, the difference between Whites and Blacks is significant (P-value <span class="math inline">0.012</span>), while the one between Hispanics and Blacks is not (P-value <span class="math inline">0.656</span>). Comparing all the pairs of groups would require some additional care (<em>multiple comparisons</em>), which is beyond the scope of this unit.</p>
+<section id="the-f-test" class="level2">
+<h2 class="anchored" data-anchor-id="the-f-test">The F test</h2>
+<p>The three groups have the same mean income if <span class="math inline">\mu_B = \mu_H = \mu_W</span>, that is, if <span class="math inline">\beta_1 = \beta_2 = 0</span>. This is exactly the hypothesis of the <span class="orange">F test</span> in the last line of <code>summary(fit_race)</code>, the same test seen in <a href="un_K.html">Unit K</a> for the model with the diameter and the height: <span class="math display">
+H_0: \beta_1 = \beta_2 = 0.
+</span> The <code>F-statistic</code> is <span class="math inline">4.24</span>, with <span class="math inline">2</span> and <span class="math inline">77</span> degrees of freedom, and the P-value is <span class="math inline">0.018</span>: there is evidence that the mean incomes of the three groups are <span class="orange">not all equal</span>. When the only explanatory variable is qualitative, this test is also known as <span class="blue">one-way analysis of variance</span> (ANOVA).</p>
+<p>The table <code>Coefficients</code> tells us more: the difference between Whites and Blacks is significant (P-value <span class="math inline">0.012</span>), while the one between Hispanics and Blacks is not (P-value <span class="math inline">0.656</span>).</p>
 </section>
 <section id="adjusting-for-education" class="level2">
 <h2 class="anchored" data-anchor-id="adjusting-for-education">Adjusting for education</h2>
 <p>As in <a href="un_K.html">Unit K</a>, we can add a quantitative variable to the model:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fit_race_edu <span class="ot">&lt;-</span> <span class="fu">lm</span>(income <span class="sc">~</span> race <span class="sc">+</span> education, <span class="at">data =</span> Income)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_race_edu)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fit_race_edu <span class="ot">&lt;-</span> <span class="fu">lm</span>(income <span class="sc">~</span> race <span class="sc">+</span> education, <span class="at">data =</span> Income)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_race_edu)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -493,21 +477,22 @@ F-statistic: 21.75 on 3 and 76 DF,  p-value: 2.853e-10</code></pre>
 <ul>
 <li>Each additional year of education corresponds, on average, to <span class="math inline">4.43</span> thousand dollars of additional income, adjusting for the group.</li>
 <li>Adjusting for education, the difference between the mean incomes of Whites and Blacks is <span class="math inline">10.9</span> thousand dollars, instead of <span class="math inline">14.7</span>: part of the difference between the groups is due to education.</li>
+<li>The F test in the last line now concerns <span class="orange">all three</span> coefficients of the explanatory variables, that is, whether at least one of them is useful.</li>
 </ul>
 </section>
 <section id="diagnostic-plots-for-the-income-data" class="level2">
 <h2 class="anchored" data-anchor-id="diagnostic-plots-for-the-income-data">Diagnostic plots for the <code>Income</code> data</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_race_edu, <span class="at">which =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_race_edu, <span class="at">which =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="un_L_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="630"></p>
+<p><img src="un_L_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="630"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The red line of <code>Residuals vs Fitted</code> is roughly flat, but two people, numbers <span class="math inline">67</span> and <span class="math inline">72</span>, have incomes much higher than predicted. In the <code>Q-Q Residuals</code> plot, the points in the upper part lie above the dotted line: as is typical for incomes, the residuals are <span class="orange">skewed to the right</span>. Also here, the P-values should be taken as approximate.</p>
 

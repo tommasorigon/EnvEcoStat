@@ -56,9 +56,6 @@ c(mean(income_B), mean(income_H), mean(income_W))
 c(mean(income_H) - mean(income_B), mean(income_W) - mean(income_B))
 
 ## -----------------------------------------------------------------------------
-anova(fit_race)
-
-## -----------------------------------------------------------------------------
 fit_race_edu <- lm(income ~ race + education, data = Income)
 summary(fit_race_edu)
 

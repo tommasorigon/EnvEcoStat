@@ -119,7 +119,7 @@ window.Quarto = {
   <ul>
   <li><a href="#homepage" id="toc-homepage" class="nav-link active" data-scroll-target="#homepage">Homepage</a></li>
   <li><a href="#linear-regression" id="toc-linear-regression" class="nav-link" data-scroll-target="#linear-regression">Linear regression</a></li>
-  <li><a href="#qualitative-explanatory-variables-and-anova" id="toc-qualitative-explanatory-variables-and-anova" class="nav-link" data-scroll-target="#qualitative-explanatory-variables-and-anova">Qualitative explanatory variables and ANOVA</a></li>
+  <li><a href="#qualitative-explanatory-variables" id="toc-qualitative-explanatory-variables" class="nav-link" data-scroll-target="#qualitative-explanatory-variables">Qualitative explanatory variables</a></li>
   </ul>
 </nav>
 </div>
@@ -235,8 +235,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="qualitative-explanatory-variables-and-anova" class="level2">
-<h2 class="anchored" data-anchor-id="qualitative-explanatory-variables-and-anova">Qualitative explanatory variables and ANOVA</h2>
+<section id="qualitative-explanatory-variables" class="level2">
+<h2 class="anchored" data-anchor-id="qualitative-explanatory-variables">Qualitative explanatory variables</h2>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -276,7 +276,7 @@ window.Quarto = {
 <ol type="1">
 <li><p>Import the data and convert <code>race</code> into a <code>factor</code>. How many respondents are there in each group? Compute the mean ideology of each group.</p></li>
 <li><p>Fit the model <code>ideology ~ race</code>. Which is the reference category? Check that the coefficients are the differences between the means of point 1.</p></li>
-<li><p>Use <code>anova</code> to test whether the three groups have the same mean ideology. Report the <code>F value</code> and the P-value, and draw a conclusion.</p></li>
+<li><p>Use the F test in the last line of <code>summary</code> to test whether the three groups have the same mean ideology. Report the <code>F-statistic</code> and the P-value, and draw a conclusion.</p></li>
 <li><p>The largest difference between the means is about <span class="math inline">0.35</span> points on a scale from <span class="math inline">1</span> to <span class="math inline">7</span>. Is it large in practice? Why is it nonetheless statistically significant?</p></li>
 </ol>
 </div>
