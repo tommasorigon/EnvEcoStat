@@ -79,8 +79,8 @@ The exercises associated with this unit are available at
 ## Back to Unit K
 
 In [Unit K](un_K.html) we used two [quantitative]{.blue} explanatory variables,
-the diameter and the height of the black cherry trees. In this unit we
-include also [qualitative]{.orange} explanatory variables.
+the diameter and the height of the black cherry trees. In this unit we also
+include [qualitative]{.orange} explanatory variables.
 
 ## A qualitative explanatory variable
 
@@ -160,7 +160,7 @@ summary(fit_size_new)
 At fixed size, a new house costs on average $87$ thousand dollars more than
 an old one, and not $229$: a large part of the difference between the two
 groups is due to the size. The difference remains statistically significant
-(P-value $0.003$). The coefficient $R^2 = 0.723$: size and age of the house
+(P-value $0.003$). The coefficient $R^2$ is $0.723$: size and age of the house
 together explain about $72\%$ of the variability of the prices.
 
 The effect of a variable can change a lot when another variable, related to
