@@ -159,6 +159,7 @@ window.Quarto = {
   <li><a href="#adjusting-for-the-size" id="toc-adjusting-for-the-size" class="nav-link" data-scroll-target="#adjusting-for-the-size">Adjusting for the size</a></li>
   <li><a href="#prediction" id="toc-prediction" class="nav-link" data-scroll-target="#prediction">Prediction</a></li>
   <li><a href="#other-explanatory-variables" id="toc-other-explanatory-variables" class="nav-link" data-scroll-target="#other-explanatory-variables">Other explanatory variables</a></li>
+  <li><a href="#a-variable-to-be-careful-with" id="toc-a-variable-to-be-careful-with" class="nav-link" data-scroll-target="#a-variable-to-be-careful-with">A variable to be careful with</a></li>
   <li><a href="#diagnostic-plots-for-the-houses-data" id="toc-diagnostic-plots-for-the-houses-data" class="nav-link" data-scroll-target="#diagnostic-plots-for-the-houses-data">Diagnostic plots for the <code>Houses</code> data</a></li>
   <li><a href="#comparing-three-groups" id="toc-comparing-three-groups" class="nav-link" data-scroll-target="#comparing-three-groups">Comparing three groups</a></li>
   <li><a href="#the-f-test" id="toc-the-f-test" class="nav-link" data-scroll-target="#the-f-test">The F test</a></li>
@@ -361,55 +362,54 @@ F-statistic: 126.3 on 2 and 97 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="other-explanatory-variables" class="level2">
 <h2 class="anchored" data-anchor-id="other-explanatory-variables">Other explanatory variables</h2>
-<p>The data also report the annual tax bill (<code>taxes</code>, dollars), the number of bedrooms (<code>bedrooms</code>) and the number of bathrooms (<code>baths</code>). All of them are related to the price, but also to each other:</p>
+<p>The data also report the number of bedrooms (<code>bedrooms</code>), the number of bathrooms (<code>baths</code>) and the annual tax bill (<code>taxes</code>, dollars). All of them are related to the price, but also to each other:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(Houses[, <span class="fu">c</span>(<span class="st">"price"</span>, <span class="st">"size"</span>, <span class="st">"taxes"</span>, <span class="st">"bedrooms"</span>, <span class="st">"baths"</span>)]), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(Houses[, <span class="fu">c</span>(<span class="st">"price"</span>, <span class="st">"size"</span>, <span class="st">"bedrooms"</span>, <span class="st">"baths"</span>, <span class="st">"taxes"</span>)]), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         price size taxes bedrooms baths
-price     1.00 0.83  0.84     0.39  0.56
-size      0.83 1.00  0.82     0.54  0.66
-taxes     0.84 0.82  1.00     0.47  0.59
-bedrooms  0.39 0.54  0.47     1.00  0.49
-baths     0.56 0.66  0.59     0.49  1.00</code></pre>
+<pre><code>         price size bedrooms baths taxes
+price     1.00 0.83     0.39  0.56  0.84
+size      0.83 1.00     0.54  0.66  0.82
+bedrooms  0.39 0.54     1.00  0.49  0.47
+baths     0.56 0.66     0.49  1.00  0.59
+taxes     0.84 0.82     0.47  0.59  1.00</code></pre>
 </div>
 </div>
-<p>Let us include all of them in the model:</p>
+<p>Let us add the number of rooms to the model:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fit_all <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size <span class="sc">+</span> new <span class="sc">+</span> taxes <span class="sc">+</span> bedrooms <span class="sc">+</span> baths, <span class="at">data =</span> Houses)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_all)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fit_rooms <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size <span class="sc">+</span> new <span class="sc">+</span> bedrooms <span class="sc">+</span> baths, <span class="at">data =</span> Houses)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_rooms)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-lm(formula = price ~ size + new + taxes + bedrooms + baths, data = Houses)
+lm(formula = price ~ size + new + bedrooms + baths, data = Houses)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--273.17  -36.57   -3.07   31.96  242.80 
+-323.62  -46.25   -8.36   28.20  246.71 
 
 Coefficients:
              Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)   6.78863   36.71108   0.185   0.8537    
-size          0.10253    0.02090   4.904 3.92e-06 ***
-newyes       62.56714   25.33079   2.470   0.0153 *  
-taxes         0.05720    0.01022   5.596 2.16e-07 ***
-bedrooms    -16.88859   13.67250  -1.235   0.2198    
-baths        -3.17156   17.19767  -0.184   0.8541    
+(Intercept) -43.27383   40.89174  -1.058  0.29262    
+size          0.17718    0.01848   9.585 1.27e-15 ***
+newyes       81.84358   28.82233   2.840  0.00553 ** 
+bedrooms    -12.30358   15.67476  -0.785  0.43445    
+baths         7.91067   19.62025   0.403  0.68772    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 70.86 on 94 degrees of freedom
-Multiple R-squared:  0.7934,    Adjusted R-squared:  0.7824 
-F-statistic: 72.19 on 5 and 94 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 81.38 on 95 degrees of freedom
+Multiple R-squared:  0.7245,    Adjusted R-squared:  0.713 
+F-statistic: 62.47 on 4 and 95 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
-<ul>
-<li><code>taxes</code> is clearly significant, even adjusting for the size and the age of the house.</li>
-<li><code>bedrooms</code> and <code>baths</code> are <span class="orange">not</span> significant: once the size is known, the number of rooms adds little information on the price. Larger houses have more rooms, so the two variables largely overlap with <code>size</code>.</li>
-</ul>
-<p>We therefore remove <code>bedrooms</code> and <code>baths</code>:</p>
+<p><code>bedrooms</code> and <code>baths</code> are <span class="orange">not</span> significant, and <span class="math inline">R^2</span> increases only from <span class="math inline">0.723</span> to <span class="math inline">0.725</span>: once the size is known, the number of rooms adds little information on the price. Larger houses have more rooms, so these variables largely overlap with <code>size</code>. We therefore keep the model <code>price ~ size + new</code>.</p>
+</section>
+<section id="a-variable-to-be-careful-with" class="level2">
+<h2 class="anchored" data-anchor-id="a-variable-to-be-careful-with">A variable to be careful with</h2>
+<p>What about the taxes?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fit_final <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size <span class="sc">+</span> new <span class="sc">+</span> taxes, <span class="at">data =</span> Houses)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_final)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fit_taxes <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size <span class="sc">+</span> new <span class="sc">+</span> taxes, <span class="at">data =</span> Houses)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_taxes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -433,18 +433,15 @@ Multiple R-squared:  0.7896,    Adjusted R-squared:  0.783
 F-statistic: 120.1 on 3 and 96 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
-<p>The coefficient <span class="math inline">R^2</span> is <span class="math inline">0.790</span>, almost the same as the <span class="math inline">0.793</span> of the model with five variables, and all the coefficients are significant. Adjusting for the size and the taxes, a new house costs on average <span class="math inline">70</span> thousand dollars more than an old one.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
+<p>The taxes are clearly significant and <span class="math inline">R^2</span> increases to <span class="math inline">0.790</span>. However, the tax bill is computed from the <span class="blue">value</span> of the house, which is typically assessed again after the sale, and a new house has no previous tax bill. In practice, the taxes are known only <span class="orange">after</span> the price, so they cannot be used to predict it: the model <code>price ~ size + new</code> remains our final model.</p>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Note
+<div class="callout-body-container">
+<p>Before including a variable, always ask whether it would be <span class="blue">available</span> when the model is used. A variable that is a consequence of the response can improve <span class="math inline">R^2</span> a lot, but the model would be useless in practice.</p>
 </div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The tax bill is computed from the <span class="blue">value</span> of the house. It is therefore very useful to predict the price, but it is not a cause of it: the coefficients of the other variables should be interpreted <span class="orange">at fixed taxes</span>, that is, comparing houses with a similar value.</p>
 </div>
 </div>
 </section>
@@ -453,7 +450,7 @@ F-statistic: 120.1 on 3 and 96 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>As in <a href="un_K.html">Unit K</a>, we check the assumptions of the final model with the first two diagnostic plots:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="co"># Two plots side by side</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_final, <span class="at">which =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit_size_new, <span class="at">which =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -464,8 +461,8 @@ F-statistic: 120.1 on 3 and 96 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>Residuals vs Fitted</code>: the cloud is <span class="orange">fan-shaped</span>, since the residuals are more spread out for the more expensive houses. The variance is therefore not constant. House <span class="math inline">64</span>, the largest one, has a very negative residual: its price is much lower than predicted.</li>
-<li><code>Q-Q Residuals</code>: at the two extremes, the points lie far from the dotted line. A few houses, such as <span class="math inline">6</span>, <span class="math inline">64</span> and <span class="math inline">88</span>, have much larger residuals than expected under a normal distribution.</li>
+<li><code>Residuals vs Fitted</code>: the cloud is <span class="orange">fan-shaped</span>, since the residuals are more spread out for the more expensive houses. The variance is therefore not constant. House <span class="math inline">64</span>, the largest one, has a very negative residual: its price is much lower than predicted from its size.</li>
+<li><code>Q-Q Residuals</code>: in the upper part, the points lie clearly above the dotted line. The distribution of the residuals is <span class="orange">skewed to the right</span>, as the prices themselves in <a href="exe/exe_B.html">Exercises B</a>.</li>
 </ul>
 <p>The normality and constant variance assumptions are therefore questionable: the estimates are still meaningful, but the P-values and the intervals, in particular the prediction intervals, should be taken as <span class="blue">approximate</span>.</p>
 </section>

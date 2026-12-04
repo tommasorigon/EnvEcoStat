@@ -194,46 +194,45 @@ $604$ thousand dollars.
 
 ## Other explanatory variables
 
-The data also report the annual tax bill (`taxes`, dollars), the number of
-bedrooms (`bedrooms`) and the number of bathrooms (`baths`). All of them are
+The data also report the number of bedrooms (`bedrooms`), the number of
+bathrooms (`baths`) and the annual tax bill (`taxes`, dollars). All of them are
 related to the price, but also to each other:
 
 ```{r}
-round(cor(Houses[, c("price", "size", "taxes", "bedrooms", "baths")]), 2)
+round(cor(Houses[, c("price", "size", "bedrooms", "baths", "taxes")]), 2)
 ```
 
-Let us include all of them in the model:
+Let us add the number of rooms to the model:
 
 ```{r}
-fit_all <- lm(price ~ size + new + taxes + bedrooms + baths, data = Houses)
-summary(fit_all)
+fit_rooms <- lm(price ~ size + new + bedrooms + baths, data = Houses)
+summary(fit_rooms)
 ```
 
--   `taxes` is clearly significant, even adjusting for the size and the age of
-    the house.
--   `bedrooms` and `baths` are [not]{.orange} significant: once the size is
-    known, the number of rooms adds little information on the price. Larger
-    houses have more rooms, so the two variables largely overlap with `size`.
+`bedrooms` and `baths` are [not]{.orange} significant, and $R^2$ increases only
+from $0.723$ to $0.725$: once the size is known, the number of rooms adds little
+information on the price. Larger houses have more rooms, so these variables
+largely overlap with `size`. We therefore keep the model `price ~ size + new`.
 
-We therefore remove `bedrooms` and `baths`:
+## A variable to be careful with
+
+What about the taxes?
 
 ```{r}
-fit_final <- lm(price ~ size + new + taxes, data = Houses)
-summary(fit_final)
+fit_taxes <- lm(price ~ size + new + taxes, data = Houses)
+summary(fit_taxes)
 ```
 
-The coefficient $R^2$ is $0.790$, almost the same as the $0.793$ of the model
-with five variables, and all the coefficients are significant. Adjusting for the
-size and the taxes, a new house costs on average $70$ thousand dollars more than
-an old one.
+The taxes are clearly significant and $R^2$ increases to $0.790$. However, the
+tax bill is computed from the [value]{.blue} of the house, which is typically
+assessed again after the sale, and a new house has no previous tax bill. In
+practice, the taxes are known only [after]{.orange} the price, so they cannot be
+used to predict it: the model `price ~ size + new` remains our final model.
 
-::: callout-note
-#### Note
-
-The tax bill is computed from the [value]{.blue} of the house. It is therefore
-very useful to predict the price, but it is not a cause of it: the coefficients
-of the other variables should be interpreted [at fixed taxes]{.orange}, that is,
-comparing houses with a similar value.
+::: callout-warning
+Before including a variable, always ask whether it would be [available]{.blue}
+when the model is used. A variable that is a consequence of the response can
+improve $R^2$ a lot, but the model would be useless in practice.
 :::
 
 ## Diagnostic plots for the `Houses` data
@@ -243,17 +242,17 @@ first two diagnostic plots:
 
 ```{r}
 par(mfrow = c(1, 2)) # Two plots side by side
-plot(fit_final, which = 1:2)
+plot(fit_size_new, which = 1:2)
 par(mfrow = c(1, 1))
 ```
 
 -   `Residuals vs Fitted`: the cloud is [fan-shaped]{.orange}, since the
     residuals are more spread out for the more expensive houses. The variance
     is therefore not constant. House $64$, the largest one, has a very negative
-    residual: its price is much lower than predicted.
--   `Q-Q Residuals`: at the two extremes, the points lie far from the dotted
-    line. A few houses, such as $6$, $64$ and $88$, have much larger residuals
-    than expected under a normal distribution.
+    residual: its price is much lower than predicted from its size.
+-   `Q-Q Residuals`: in the upper part, the points lie clearly above the dotted
+    line. The distribution of the residuals is [skewed to the right]{.orange},
+    as the prices themselves in [Exercises B](exe/exe_B.html).
 
 The normality and constant variance assumptions are therefore questionable: the
 estimates are still meaningful, but the P-values and the intervals, in

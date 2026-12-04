@@ -33,19 +33,19 @@ predict(fit_size_new, newdata = new_house, interval = "confidence")
 predict(fit_size_new, newdata = new_house, interval = "prediction")
 
 ## -----------------------------------------------------------------------------
-round(cor(Houses[, c("price", "size", "taxes", "bedrooms", "baths")]), 2)
+round(cor(Houses[, c("price", "size", "bedrooms", "baths", "taxes")]), 2)
 
 ## -----------------------------------------------------------------------------
-fit_all <- lm(price ~ size + new + taxes + bedrooms + baths, data = Houses)
-summary(fit_all)
+fit_rooms <- lm(price ~ size + new + bedrooms + baths, data = Houses)
+summary(fit_rooms)
 
 ## -----------------------------------------------------------------------------
-fit_final <- lm(price ~ size + new + taxes, data = Houses)
-summary(fit_final)
+fit_taxes <- lm(price ~ size + new + taxes, data = Houses)
+summary(fit_taxes)
 
 ## -----------------------------------------------------------------------------
 par(mfrow = c(1, 2)) # Two plots side by side
-plot(fit_final, which = 1:2)
+plot(fit_size_new, which = 1:2)
 par(mfrow = c(1, 1))
 
 ## -----------------------------------------------------------------------------
