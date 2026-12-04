@@ -38,7 +38,7 @@ editor_options:
 
 These exercises accompany Units [K](../un_K.html) and [L](../un_L.html).
 
-The exercises whose title carries a number such as [(**AK** 6.15)]{.grey} are
+The exercises whose title carries a number such as [(**AK** 6.12)]{.grey} are
 taken, sometimes in a simplified form, from @Agresti2022; their data are those
 of the [website of the book](https://stat4ds.rwth-aachen.de/data/); a copy of
 each file is available on this website, at the link given in each exercise.
@@ -70,27 +70,6 @@ Alps. As in Unit F, convert the temperature into degrees Celsius.
 
 4.  Plot the residuals against the fitted values. Is there any location with a
     much larger residual than the others?
-:::
-
-::: {.callout-note collapse="true"}
-#### `Houses` dataset [(adapted from **AK** 6.15)]{.grey} - Solution: [`Houses_lm.R`](../code/Houses_lm.R)
-
-The `Houses` data of [Exercises B](exe_B.html) are available at [this
-link](../data/houses.csv). Consider the selling
-price (`price`, thousands of dollars), the size (`size`, square feet) and the
-annual tax bill (`taxes`, dollars).
-
-------------------------------------------------------------------------
-
-1.  Fit the model with response `price` and explanatory variable `size`.
-    Interpret the slope and its $95\%$ confidence interval.
-
-2.  Compute the confidence interval for the mean price of the houses of
-    $2000$ square feet, and the prediction interval for the price of a single
-    house of $2000$ square feet.
-
-3.  Add `taxes` to the model. How does the effect of `size` change? Why?
-    [Hint]{.blue}: compute the correlation between `size` and `taxes`.
 :::
 
 ::: {.callout-note collapse="true"}

@@ -27,8 +27,25 @@ fit_size_new <- lm(price ~ size + new, data = Houses)
 summary(fit_size_new)
 
 ## -----------------------------------------------------------------------------
+mean(Houses$size[Houses$new == "yes"]) # Mean size of the new houses
+new_house <- data.frame(size = 2355, new = "yes")
+predict(fit_size_new, newdata = new_house, interval = "confidence")
+predict(fit_size_new, newdata = new_house, interval = "prediction")
+
+## -----------------------------------------------------------------------------
+round(cor(Houses[, c("price", "size", "taxes", "bedrooms", "baths")]), 2)
+
+## -----------------------------------------------------------------------------
+fit_all <- lm(price ~ size + new + taxes + bedrooms + baths, data = Houses)
+summary(fit_all)
+
+## -----------------------------------------------------------------------------
+fit_final <- lm(price ~ size + new + taxes, data = Houses)
+summary(fit_final)
+
+## -----------------------------------------------------------------------------
 par(mfrow = c(1, 2)) # Two plots side by side
-plot(fit_size_new, which = 1:2)
+plot(fit_final, which = 1:2)
 par(mfrow = c(1, 1))
 
 ## -----------------------------------------------------------------------------
