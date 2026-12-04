@@ -64,9 +64,9 @@ rm(clean, squeeze, full)
 ## Topics covered
 
 -   A qualitative explanatory variable in a linear model
--   Indicator variables and reference category
--   Adjusting for a confounding variable
+-   Adjusting for a confounding variable: parallel lines
 -   Choosing among several explanatory variables
+-   Indicator variables and reference category
 -   The F test for a qualitative variable
 
 ::: callout-note
@@ -82,12 +82,20 @@ In [Unit K](un_K.html) we used two [quantitative]{.blue} explanatory variables,
 the diameter and the height of the black cherry trees. In this unit we also
 include [qualitative]{.orange} explanatory variables.
 
-## A qualitative explanatory variable
+## The `Houses` data
 
-Let us go back to the `Houses` data of [Exercises B](exe/exe_B.html): the
-selling price (`price`, thousands of dollars) and the size (`size`, square
-feet) of $100$ houses, and whether the house is new (`new`, $1 =$ yes,
-$0 =$ no).
+Let us go back to the `Houses` data of [Exercises B](exe/exe_B.html), on $100$
+home sales in Gainesville, Florida. For each house, the data report the selling
+price (`price`, thousands of dollars), the size (`size`, square feet), whether
+the house is new (`new`, $1 =$ yes, $0 =$ no), the annual tax bill (`taxes`,
+dollars), the number of bedrooms (`bedrooms`) and of bathrooms (`baths`).
+
+::: callout-note
+#### Research question
+
+What determines the price of a house? In particular, are new houses more
+expensive than old ones, and by how much?
+:::
 
 As done previously, first of all you need to download the file `houses.csv` and
 save it on your computer. [Link to the file](data/houses.csv)
@@ -105,39 +113,58 @@ Houses <- read.table(path, header = TRUE, sep = ",")
 ```
 
 ```{r}
-Houses$new <- factor(Houses$new, levels = c(0, 1), labels = c("no", "yes"))
+str(Houses)
 ```
 
-::: callout-note
-#### Research question
+## The price and the size
 
-Are new houses more expensive than old ones? By how much?
-:::
+We start, as in [Unit K](un_K.html), with a simple linear regression model,
+with the size as explanatory variable:
 
-A qualitative variable can be included in `lm` as any other variable:
+```{r}
+fit_size <- lm(price ~ size, data = Houses)
+summary(fit_size)
+
+plot(Houses$size, Houses$price, pch = 16)
+abline(fit_size)
+```
+
+Each additional square foot corresponds, on average, to about $190$ dollars of
+additional price, and $R^2 = 0.695$.
+
+## A qualitative explanatory variable
+
+Are new houses more expensive? The variable `new` is [qualitative]{.orange}, but
+it is coded as an [indicator]{.blue}: $x_i = 1$ if the house is new and $x_i = 0$
+otherwise. It can therefore be included in `lm` as any other variable:
 
 ```{r}
 fit_new <- lm(price ~ new, data = Houses)
-coef(fit_new)
+summary(fit_new)
+
+plot(Houses$new, Houses$price)
+abline(fit_new)
 ```
 
-**R** creates the [indicator]{.blue} variable `newyes`, equal to $1$ for new
-houses and $0$ for old ones. Denoting it by $x_i$, the model is the simple
-linear regression model of [Unit K](un_K.html), $$
+The model is the simple linear regression model of [Unit K](un_K.html), $$
 Y_i = \beta_0 + \beta_1 x_i + \epsilon_i,
 $$ so that $\beta_0$ is the mean price of old houses ($x_i = 0$) and
 $\beta_0 + \beta_1$ is the mean price of new houses ($x_i = 1$). Therefore,
 $\beta_1$ is the [difference]{.orange} between the mean prices of new and old
-houses. The first category, `no`, is the
-[reference category]{.blue}: it has no indicator. With $c$ categories, **R**
-creates $c - 1$ indicators, one for each category except the first.
+houses. Indeed, the least squares estimates are the sample means:
 
 ```{r}
-price_no <- Houses$price[Houses$new == "no"]
-price_yes <- Houses$price[Houses$new == "yes"]
-mean(price_no)
-mean(price_yes) - mean(price_no)
+coef(fit_new)
+
+price_old <- Houses$price[Houses$new == 0]
+price_new <- Houses$price[Houses$new == 1]
+mean(price_old)
+mean(price_new)
+mean(price_new) - mean(price_old)
 ```
+
+The line in the plot simply joins the mean prices of the two groups: new houses
+cost, on average, $229$ thousand dollars more.
 
 ## Adjusting for the size
 
@@ -149,12 +176,22 @@ boxplot(size ~ new, data = Houses)
 
 Let us compare new and old houses [of the same size]{.blue}, with the model
 $Y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \epsilon_i$, where $x_{i1}$ is
-the size and $x_{i2}$ is the indicator of new houses. Now $\beta_2$ is the
-difference between the mean prices of new and old houses, at fixed size:
+the size and $x_{i2}$ is the indicator of new houses:
 
 ```{r}
 fit_size_new <- lm(price ~ size + new, data = Houses)
 summary(fit_size_new)
+```
+
+For old houses ($x_{i2} = 0$) the mean price is $\beta_0 + \beta_1 x_{i1}$,
+whereas for new houses ($x_{i2} = 1$) it is $(\beta_0 + \beta_2) + \beta_1 x_{i1}$:
+two [parallel lines]{.orange}, with the same slope $\beta_1$ and distance
+$\beta_2$. In the plot, old houses are in red and new houses in green:
+
+```{r}
+plot(Houses$size, Houses$price, pch = 16, col = Houses$new + 2)
+abline(a = coef(fit_size_new)[1], b = coef(fit_size_new)[2], col = "red")
+abline(a = coef(fit_size_new)[1] + coef(fit_size_new)[3], b = coef(fit_size_new)[2], col = "green")
 ```
 
 At fixed size, a new house costs on average $87$ thousand dollars more than
@@ -182,8 +219,8 @@ price and the prediction interval for the price of a [single]{.orange} house, as
 in [Unit K](un_K.html):
 
 ```{r}
-mean(Houses$size[Houses$new == "yes"]) # Mean size of the new houses
-new_house <- data.frame(size = 2355, new = "yes")
+mean(Houses$size[Houses$new == 1]) # Mean size of the new houses
+new_house <- data.frame(size = 2355, new = 1)
 predict(fit_size_new, newdata = new_house, interval = "confidence")
 predict(fit_size_new, newdata = new_house, interval = "prediction")
 ```
@@ -192,27 +229,30 @@ The mean price of new houses of this size is between $388$ and $485$ thousand
 dollars, but the price of a single house can be anywhere between $269$ and
 $604$ thousand dollars.
 
-## Other explanatory variables
+## The number of rooms
 
-The data also report the number of bedrooms (`bedrooms`), the number of
-bathrooms (`baths`) and the annual tax bill (`taxes`, dollars). All of them are
-related to the price, but also to each other:
+Let us add the number of bathrooms and of bedrooms to the model:
 
 ```{r}
-round(cor(Houses[, c("price", "size", "bedrooms", "baths", "taxes")]), 2)
+fit_full <- lm(price ~ size + new + baths + bedrooms, data = Houses)
+summary(fit_full)
 ```
 
-Let us add the number of rooms to the model:
+`baths` and `bedrooms` are [not]{.orange} significant, and $R^2$ increases only
+from $0.723$ to $0.725$. Yet, alone, the number of bedrooms is clearly related to
+the price:
 
 ```{r}
-fit_rooms <- lm(price ~ size + new + bedrooms + baths, data = Houses)
-summary(fit_rooms)
+plot(Houses$bedrooms, Houses$price, pch = 16)
+cor(Houses$bedrooms, Houses$price)
+summary(lm(price ~ bedrooms, data = Houses))
 ```
 
-`bedrooms` and `baths` are [not]{.orange} significant, and $R^2$ increases only
-from $0.723$ to $0.725$: once the size is known, the number of rooms adds little
-information on the price. Larger houses have more rooms, so these variables
-largely overlap with `size`. We therefore keep the model `price ~ size + new`.
+Alone, each additional bedroom corresponds, on average, to $92$ thousand dollars
+of additional price. Adjusting for the size, instead, the coefficient is not
+significant: larger houses have more bedrooms, and once the size is known the
+number of rooms adds little information on the price. We therefore keep the
+model `price ~ size + new`.
 
 ## A variable to be careful with
 
@@ -244,6 +284,7 @@ first two diagnostic plots:
 par(mfrow = c(1, 2)) # Two plots side by side
 plot(fit_size_new, which = 1:2)
 par(mfrow = c(1, 1))
+Houses[64, ]
 ```
 
 -   `Residuals vs Fitted`: the cloud is [fan-shaped]{.orange}, since the
@@ -292,8 +333,9 @@ table(Income$race)
 boxplot(income ~ race, data = Income)
 ```
 
-With $c = 3$ categories, **R** creates $c - 1 = 2$ indicators, `raceH` and
-`raceW`, and the first category, `B`, is the reference:
+Unlike `new`, the variable `race` has $c = 3$ categories, coded as text. **R**
+then creates $c - 1 = 2$ [indicators]{.blue}, `raceH` and `raceW`. The first
+category, `B`, is the [reference category]{.orange}: it has no indicator.
 
 ```{r}
 fit_race <- lm(income ~ race, data = Income)
