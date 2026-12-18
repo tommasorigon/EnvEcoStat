@@ -1,6 +1,4 @@
 ---
-# DRAFT. To be agreed with Giorgia: duration, points, weight of the two
-# modules, and whether two-group comparisons are part of her programme.
 title: "Mock exam"
 subtitle: "Statistical Models and Applications in Economics and Environmental Sciences"
 author:
