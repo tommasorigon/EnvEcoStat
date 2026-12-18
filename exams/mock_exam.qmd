@@ -69,14 +69,14 @@ $\pi$ be the proportion of residents in favour.
 
 #### Problem 2 --- Air quality in New York
 
-The `airquality` data contain daily measurements taken in New York
+The `airquality` data, available in **R**, contain daily measurements taken in New York
 between May and September 1973. We consider the mean ozone concentration
 (`Ozone`, ppb), the mean wind speed (`Wind`, miles per hour), the maximum
 temperature (`Temp`, degrees Fahrenheit) and the `Month`.
 
 ```{r}
 #| echo: true
-airquality <- read.csv("airquality.csv", header = TRUE)
+data(airquality)
 ```
 
 (a) How many values of `Ozone` are missing? Compute the mean of

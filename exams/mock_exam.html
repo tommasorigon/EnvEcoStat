@@ -183,9 +183,9 @@ window.Quarto = {
 </section>
 <section id="problem-2-air-quality-in-new-york" class="level4">
 <h4 class="anchored" data-anchor-id="problem-2-air-quality-in-new-york">Problem 2 — Air quality in New York</h4>
-<p>The <code>airquality</code> data contain daily measurements taken in New York between May and September 1973. We consider the mean ozone concentration (<code>Ozone</code>, ppb), the mean wind speed (<code>Wind</code>, miles per hour), the maximum temperature (<code>Temp</code>, degrees Fahrenheit) and the <code>Month</code>.</p>
+<p>The <code>airquality</code> data, available in <strong>R</strong>, contain daily measurements taken in New York between May and September 1973. We consider the mean ozone concentration (<code>Ozone</code>, ppb), the mean wind speed (<code>Wind</code>, miles per hour), the maximum temperature (<code>Temp</code>, degrees Fahrenheit) and the <code>Month</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>airquality <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"airquality.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">data</span>(airquality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="a">
 <li><p>How many values of <code>Ozone</code> are missing? Compute the mean of <code>Ozone</code> in each month and draw the boxplot of <code>Ozone</code> by <code>Month</code>. In which months is the ozone concentration higher?</p></li>
