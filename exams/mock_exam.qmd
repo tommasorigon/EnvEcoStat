@@ -95,30 +95,3 @@ airquality <- read.csv("airquality.csv", header = TRUE)
 
 (g) Add `Wind` to the model. Is the effect of `Wind` statistically
     significant? Interpret its coefficient.
-
-#### Problem 3 --- Nitrates in a river
-
-Before a farm was built, the mean nitrate concentration of a river
-downstream of the site was $11.8$ mg/l. To assess the impact of the farm,
-the concentration is now measured in $n = 10$ independent samples:
-
-```{r}
-#| echo: true
-y <- c(12.9, 11.6, 14.1, 11.5, 14.6, 12.4, 12.0, 13.5, 11.8, 12.8)
-```
-
-The measurements can be assumed normally distributed with mean $\mu$.
-
-(a) Compute the sample mean $\bar{y}$ and the sample standard deviation $s$.
-
-(b) Has the mean concentration changed after the farm was built? State
-    $H_0$ and $H_a$, carry out the test with `t.test` and report the observed
-    test statistic and the P-value. What do you decide with significance
-    level $0.05$? And with $0.01$?
-
-(c) Report the $95\%$ confidence interval for $\mu$. Does it contain $11.8$?
-    Is this consistent with point (b)?
-
-(d) What is a type I error in the context of this problem? If the test had
-    not rejected $H_0$, could we conclude that the farm has no impact on the
-    river?

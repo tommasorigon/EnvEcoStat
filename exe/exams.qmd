@@ -50,7 +50,10 @@ During the exam it is legitimate --- indeed, strongly recommended --- to
 consult the **R** documentation.
 :::
 
-| Date             | Exam                          |
+A [mock exam](../exams/mock_exam.html) ([PDF](../exams/mock_exam.pdf))
+shows the structure of the exam and the kind of questions.
+
+| Date            | Exam                          |
 |------------------|-------------------------------|
 | *No exams yet*   |                               |
 
