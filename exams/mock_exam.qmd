@@ -1,0 +1,124 @@
+---
+title: "Mock exam"
+subtitle: "Statistical Models and Applications in Economics and Environmental Sciences"
+author:
+  - "[Tommaso Rigon]{.orange}"
+  - "[Giorgia Zaccaria]{.orange}"
+institute: "_Università degli Studi di Milano-Bicocca_"
+page-layout: full
+lang: en
+reference-location: margin
+execute:
+  eval: false
+  cache: false
+format:
+  html:
+    html-math-method: katex
+    echo: false
+    callout-appearance: minimal
+    theme: [simplex, ../template.css]
+    embed-resources: false
+    code-line-numbers: true
+    smooth-scroll: true
+    code-fold: false
+    code-summary: "Show the code"
+    fig-dpi: 150
+    highlight-style: github
+editor:
+  markdown:
+    wrap: 72
+editor_options:
+  chunk_output_type: console
+---
+
+<!-- DRAFT. To be agreed with Giorgia: duration, points, weight of the two
+modules, and whether two-group comparisons are part of her programme. -->
+
+The time available to the candidate is **2 hours**. The exam covers
+[both parts]{.blue} of the course. Some answers require **R**, others only pen
+and paper. Write your answers on the [answer sheet]{.orange}: for each
+question, report the relevant numerical results and a [short comment]{.blue}
+in the context of the problem. There is no need to copy the **R** code or the
+plots.
+
+#### Problem 1 --- A survey on the congestion charge
+
+In a survey of $n = 800$ randomly chosen residents of a city, $452$ declared
+to be in favour of extending the congestion charge to the whole city. Let
+$\pi$ be the proportion of residents in favour.
+
+(a) Compute the sample proportion $\hat{\pi}$ and its standard error.
+    Is $\hat{\pi}$ a parameter or a statistic?
+
+(b) Compute the $95\%$ confidence interval for $\pi$ and interpret it.
+
+(c) Is there evidence that a [majority]{.orange} of the residents is
+    in favour? State $H_0$ and $H_a$, compute the P-value and decide with
+    significance level $0.05$.
+
+(d) Would the $99\%$ confidence interval be wider or narrower than the
+    one of point (b)? Why?
+
+#### Problem 2 --- Air quality in New York
+
+The `airquality` data contain daily measurements taken in New York
+between May and September 1973. We consider the mean ozone concentration
+(`Ozone`, ppb), the mean wind speed (`Wind`, miles per hour), the maximum
+temperature (`Temp`, degrees Fahrenheit) and the `Month`.
+
+```{r}
+#| echo: true
+airquality <- read.csv("airquality.csv", header = TRUE)
+```
+
+(a) How many values of `Ozone` are missing? Compute the mean of
+    `Ozone` in each month and draw the boxplot of `Ozone` by `Month`. In which
+    months is the ozone concentration higher?
+
+(b) Create the variable `TempC`, the temperature in degrees Celsius,
+    recalling that $\text{C} = (\text{F} - 32) \times 5/9$. Draw the
+    scatterplot of `Ozone` against `TempC` and comment.
+
+(c) Fit the simple linear regression model with response `Ozone` and
+    explanatory variable `TempC`. Write the estimated regression line and
+    interpret the slope $\hat{\beta}_1$.
+
+(d) Is the temperature related to the ozone concentration? Test
+    $H_0: \beta_1 = 0$ with significance level $0.05$, and report the
+    $95\%$ confidence interval for $\beta_1$.
+
+(e) Compute the predicted ozone concentration on a day with a maximum
+    temperature of $25$ degrees Celsius, and on a day with $15$ degrees.
+    Is the second prediction reasonable? Why?
+
+(f) Report the value of $R^2$ and interpret it.
+
+(g) Add `Wind` to the model. Is the effect of `Wind` statistically
+    significant? Interpret its coefficient.
+
+#### Problem 3 --- Nitrates in a river
+
+Before a farm was built, the mean nitrate concentration of a river
+downstream of the site was $11.8$ mg/l. To assess the impact of the farm,
+the concentration is now measured in $n = 10$ independent samples:
+
+```{r}
+#| echo: true
+y <- c(12.9, 11.6, 14.1, 11.5, 14.6, 12.4, 12.0, 13.5, 11.8, 12.8)
+```
+
+The measurements can be assumed normally distributed with mean $\mu$.
+
+(a) Compute the sample mean $\bar{y}$ and the sample standard deviation $s$.
+
+(b) Has the mean concentration changed after the farm was built? State
+    $H_0$ and $H_a$, carry out the test with `t.test` and report the observed
+    test statistic and the P-value. What do you decide with significance
+    level $0.05$? And with $0.01$?
+
+(c) Report the $95\%$ confidence interval for $\mu$. Does it contain $11.8$?
+    Is this consistent with point (b)?
+
+(d) What is a type I error in the context of this problem? If the test had
+    not rejected $H_0$, could we conclude that the farm has no impact on the
+    river?
