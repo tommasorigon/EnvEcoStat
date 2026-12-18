@@ -128,8 +128,9 @@ window.Quarto = {
 <body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
-
-<main class="content column-page" id="quarto-document-content">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="mock_exam.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content column-page-left" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -138,12 +139,12 @@ window.Quarto = {
 </div>
 
 
-<div class="quarto-title-meta-author column-page">
+<div class="quarto-title-meta-author column-page-left">
   <div class="quarto-title-meta-heading">Authors</div>
   <div class="quarto-title-meta-heading">Affiliation</div>
   
     <div class="quarto-title-meta-contents">
-    <p class="author"><span class="orange">Tommaso Rigon</span> </p>
+    <p class="author"><span class="blue">Tommaso Rigon</span> </p>
   </div>
   <div class="quarto-title-meta-contents">
         <p class="affiliation">
@@ -157,7 +158,7 @@ window.Quarto = {
       </div>
   </div>
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
 
       
   
@@ -188,7 +189,7 @@ window.Quarto = {
 </div>
 <ol type="a">
 <li><p>How many values of <code>Ozone</code> are missing? Compute the mean of <code>Ozone</code> in each month and draw the boxplot of <code>Ozone</code> by <code>Month</code>. In which months is the ozone concentration higher?</p></li>
-<li><p>Create the variable <code>TempC</code>, the temperature in degrees Celsius, recalling that <span class="math inline">\text{C} = (\text{F} - 32) \times 5/9</span>. Draw the scatterplot of <code>Ozone</code> against <code>TempC</code> and comment.</p></li>
+<li><p>Create the variable <code>TempC</code>, the temperature in degrees Celsius, recalling that <span class="math inline">{\text{C} = (\text{F} - 32) \times 5/9}</span>. Draw the scatterplot of <code>Ozone</code> against <code>TempC</code> and comment.</p></li>
 <li><p>Fit the simple linear regression model with response <code>Ozone</code> and explanatory variable <code>TempC</code>. Write the estimated regression line and interpret the slope <span class="math inline">\hat{\beta}_1</span>.</p></li>
 <li><p>Is the temperature related to the ozone concentration? Test <span class="math inline">H_0: \beta_1 = 0</span> with significance level <span class="math inline">0.05</span>, and report the <span class="math inline">95\%</span> confidence interval for <span class="math inline">\beta_1</span>.</p></li>
 <li><p>Compute the predicted ozone concentration on a day with a maximum temperature of <span class="math inline">25</span> degrees Celsius, and on a day with <span class="math inline">15</span> degrees. Is the second prediction reasonable? Why?</p></li>
