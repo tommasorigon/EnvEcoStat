@@ -35,13 +35,7 @@ editor_options:
 
 ## [Homepage](../index.html)
 
-These exercises accompany Units [I](../un_I.html) and [J](../un_J.html).
-
-The exercises whose title carries a number such as [(**AK** 3.2)]{.grey} are
-taken from @Agresti2022; their data are those of the [website of the
-book](https://stat4ds.rwth-aachen.de/data/).
-
-The [solution]{.blue} of each exercise is in a separate **R** script, linked
+The [solution]{.blue} of each exam, if available, is in a separate **R** script, linked
 from the title of the exercise itself.
 
 ## Exam
