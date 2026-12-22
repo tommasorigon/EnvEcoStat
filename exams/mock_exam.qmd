@@ -26,7 +26,7 @@ format:
     reference-location: margin
   pdf:
     papersize: a4
-    fontsize: 11pt
+    fontsize: 10pt
     geometry:
       - top=1.5cm
       - bottom=2cm
@@ -54,16 +54,17 @@ to be in favour of extending the congestion charge to the whole city. Let
 $\pi$ be the proportion of residents in favour.
 
 (a) Compute the sample proportion $\hat{\pi}$ and its standard error.
-    Is $\hat{\pi}$ a parameter or a statistic?
+    Is $\hat{\pi}$ a parameter or a statistic (random variable)?
 
-(b) Compute the $95\%$ confidence interval for $\pi$ and interpret it.
+(b) What conditions must be satisfied to compute a confidence interval for $\pi$?
 
-(c) Is there evidence that a [majority]{.orange} of the residents is
-    in favour? State $H_0$ and $H_a$, compute the P-value and decide with
-    significance level $0.05$.
+(c) Compute the $95\%$ confidence interval for $\pi$ and interpret it.
 
 (d) Would the $99\%$ confidence interval be wider or narrower than the
-    one of point (b)? Why?
+    one of point (c)? Why?
+
+(e) Is there evidence that a [majority]{.orange} of the residents is
+    in favour? State $H_0$ and $H_a$, compute the P-value and decide with significance level $0.05$.
 
 #### Problem 2 --- Air quality in New York
 
@@ -83,7 +84,7 @@ data(airquality)
 
 (b) Create the variable `TempC`, the temperature in degrees Celsius,
     recalling that ${\text{C} = (\text{F} - 32) \times 5/9}$. Draw the
-    scatterplot of `Ozone` against `TempC` and comment.
+    scatterplot of `Ozone` against `TempC` and comment on it.
 
 (c) Fit the simple linear regression model with response `Ozone` and
     explanatory variable `TempC`. Write the estimated regression line and
@@ -97,7 +98,7 @@ data(airquality)
     temperature of $25$ degrees Celsius, and on a day with $15$ degrees.
     Is the second prediction reasonable? Why?
 
-(f) Report the value of $R^2$ and interpret it.
+(f) Report the value of $R^2$ and interpret it. 
 
 (g) Add `Wind` to the model. Is the effect of `Wind` statistically
-    significant? Interpret its coefficient.
+    significant? Justify your answer and interpret its coefficient.
