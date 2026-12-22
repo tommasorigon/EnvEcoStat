@@ -47,12 +47,6 @@ During the exam it is legitimate --- indeed, strongly recommended --- to
 consult the **R** documentation.
 :::
 
-A [mock exam](../exams/mock_exam.html) ([PDF](../exams/mock_exam.pdf))
-shows the structure of the exam and the kind of questions. Its
-[solutions](../exams/mock_exam_solutions.html)
-([PDF](../exams/mock_exam_solutions.pdf)) are also available.
-
-| Date            | Exam                          |
-|------------------|-------------------------------|
-| *No exams yet*   |                               |
-
+| Date | Exam | Solutions |
+|------------------|-------------------------------|-------------------------------|
+| --- | [Mock exam](../exams/mock_exam.html) ([PDF](../exams/mock_exam.pdf)) | [Solutions](../exams/mock_exam_solutions.html) ([PDF](../exams/mock_exam_solutions.pdf)) |
