@@ -1,0 +1,306 @@
+---
+title: "Mock exam: solutions"
+subtitle: "Statistical Models and Applications in Economics and Environmental Sciences"
+author:
+  - "[Tommaso Rigon]{.blue}"
+  - "[Giorgia Zaccaria]{.orange}"
+institute: "_Università degli Studi di Milano-Bicocca_"
+page-layout: full
+lang: en
+execute:
+  eval: true
+  cache: false
+format:
+  html:
+    html-math-method: katex
+    echo: true
+    callout-appearance: minimal
+    theme: [simplex, ../template.css]
+    embed-resources: false
+    code-line-numbers: true
+    smooth-scroll: true
+    code-fold: false
+    code-summary: "Show the code"
+    fig-dpi: 150
+    highlight-style: github
+    reference-location: margin
+  pdf:
+    papersize: a4
+    fontsize: 11pt
+    geometry:
+      - top=1.5cm
+      - bottom=2cm
+      - left=2.5cm
+      - right=2.5cm
+    highlight-style: github
+editor:
+  markdown:
+    wrap: 72
+editor_options:
+  chunk_output_type: console
+---
+
+```{r}
+#| include: false
+Sys.setenv(LANGUAGE = "en") # R messages in English
+```
+
+## Problem 1 --- A survey on the congestion charge
+
+In a survey of $n = 800$ randomly chosen residents of a city, $452$ declared
+to be in favour of extending the congestion charge to the whole city. Let
+$\pi$ be the proportion of residents in favour.
+
+**(a) Compute the sample proportion $\hat{\pi}$ and its standard error.
+Is $\hat{\pi}$ a parameter or a statistic (random variable)?**
+
+The sample proportion is $\hat{\pi} = 452/800 = 0.565$ and its (estimated) standard error is
+$$\sqrt{\frac{\hat{\pi}(1 - \hat{\pi})}{n}} = \sqrt{\frac{0.565 \times 0.435}{800}} = 0.0175.$$
+We compute them through **R**.
+
+```{r}
+n <- 800
+pi_hat <- 452 / n # Sample proportion
+pi_hat
+
+se_hat <- sqrt(pi_hat * (1 - pi_hat) / n) # Estimated standard error
+se_hat
+```
+
+$\hat{\pi}$ is a **statistic**: it is computed from the sample, so its value changes from
+sample to sample (before observing the data, it is a random variable). The parameter is $\pi$, the proportion in the whole
+population of residents, which is fixed and unknown.
+
+**(b) What conditions must be satisfied to compute a confidence interval for $\pi$?**
+
+1. The variable is binary (in favour / not in favour) and the sample is random.
+2. The sample is large enough for $\hat{\pi}$ to be approximately normal:
+   $n\hat{\pi} \geq 10$ and $n(1 - \hat{\pi}) \geq 10$.
+   
+We can check the second condition through **R**.
+
+```{r}
+c(n * pi_hat, n * (1 - pi_hat))
+```
+
+Both conditions are satisfied: the residents were randomly chosen, and $452$ and $348$ are both larger than $10$.
+
+**(c) Compute the $95\%$ confidence interval for $\pi$ and interpret it.**
+
+$$\hat{\pi} \pm z_{1 - \frac{\alpha}{2}} \sqrt{\frac{\hat{\pi}(1 - \hat{\pi})}{n}} = 0.565 \pm 1.96 \times 0.0175 = (0.531,\ 0.599).$$
+The values are computed through **R**.
+
+```{r}
+z_quant <- qnorm(0.975) # Quantile of order 1 - alpha / 2, with alpha = 0.05
+z_quant
+
+c(pi_hat - z_quant * se_hat, pi_hat + z_quant * se_hat)
+```
+
+With $95\%$ confidence, the proportion of residents in favour is between $53.1\%$ and $59.9\%$.
+
+**(d) Would the $99\%$ confidence interval be wider or narrower than the
+one of point (c)? Why?**
+
+It would be **wider**. A higher confidence level requires a larger quantile ($z_{0.995} = 2.58$ instead of $z_{0.975} = 1.96$), while
+$\hat{\pi}$ and the standard error do not change.
+
+We compute the $99\%$ confidence interval through **R**.
+
+```{r}
+z_quant <- qnorm(0.995) # Quantile of order 1 - alpha / 2, with alpha = 0.01
+z_quant
+
+c(pi_hat - z_quant * se_hat, pi_hat + z_quant * se_hat)
+```
+
+The $99\%$ confidence interval is $(0.520,\ 0.610)$, which is wider than $(0.531,\ 0.599)$.
+
+**(e) Is there evidence that a [majority]{.orange} of the residents is
+in favour? State $H_0$ and $H_a$, compute the P-value and decide with significance level $0.05$.**
+
+"Majority" means $\pi > 0.5$, so the test is right-sided:
+$$H_0: \pi = 0.5 \qquad \text{vs} \qquad H_a: \pi > 0.5.$$
+
+The conditions are satisfied, since $n\pi_0 = n(1 - \pi_0) = 400 \geq 10$. The test statistic is
+$$Z = \frac{\hat{\pi} - \pi_0}{\sqrt{\pi_0(1 - \pi_0)/n}},$$
+which is approximately $N(0, 1)$ under $H_0$.
+
+We compute the test statistic and the P-value through **R**.
+
+```{r}
+pi_0 <- 0.5
+z_obs <- (pi_hat - pi_0) / sqrt(pi_0 * (1 - pi_0) / n) # Observed test statistic
+z_obs
+
+1 - pnorm(z_obs) # One-sided P-value
+```
+
+The observed test statistic is $z_{\text{obs}} = 3.68$ and the P-value is $P(Z \geq 3.68) \approx 0.0001$. Since the
+P-value is smaller than $0.05$, we **reject $H_0$**: there is evidence that a majority of the residents
+is in favour.
+
+**Remark**: the standard error of the test uses $\pi_0$, because the test statistic is evaluated under $H_0$,
+while the confidence interval uses $\hat{\pi}$.
+
+## Problem 2 --- Air quality in New York
+
+The `airquality` data, available in the **R** package "datasets", contain daily measurements taken in New York
+between May and September 1973. We consider the mean ozone concentration
+(`Ozone`, ppb), the mean wind speed (`Wind`, miles per hour), the maximum
+temperature (`Temp`, degrees Fahrenheit) and the `Month`.
+
+**ATTENTION**: the entire problem is done through **R**. 
+
+Load the data.
+
+```{r}
+library(datasets)
+data(airquality)
+```
+
+**(a) How many values of `Ozone` are missing? Compute the mean of
+`Ozone` in each month and draw the boxplot of `Ozone` by `Month`. In which
+months is the ozone concentration higher?**
+
+```{r}
+sum(is.na(airquality$Ozone)) # Number of missing values
+```
+
+There are $37$ missing values. To compute the means, we ignore them with the option `na.rm = TRUE`.
+
+```{r}
+mean(airquality$Ozone[airquality$Month == 5], na.rm = TRUE) # May
+mean(airquality$Ozone[airquality$Month == 6], na.rm = TRUE) # June
+mean(airquality$Ozone[airquality$Month == 7], na.rm = TRUE) # July
+mean(airquality$Ozone[airquality$Month == 8], na.rm = TRUE) # August
+mean(airquality$Ozone[airquality$Month == 9], na.rm = TRUE) # September
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+boxplot(Ozone ~ Month, data = airquality, ylab = "Ozone (ppb)")
+```
+
+Alternatively, with the months' names on the x-axis. 
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+boxplot(Ozone ~ Month,
+  data = airquality,
+  names = c("May", "June", "July", "August", "September"), ylab = "Ozone (ppb)"
+)
+```
+
+The ozone concentration is higher in **July and August**: the means are about $59$ and $60$ ppb, while in the other
+months they are between $24$ and $31$ ppb. The boxplots confirm this: the medians of July and August are the highest.
+
+**(b) Create the variable `TempC`, the temperature in degrees Celsius,
+recalling that ${\text{C} = (\text{F} - 32) \times 5/9}$. Draw the
+scatterplot of `Ozone` against `TempC` and comment on it.**
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+airquality$TempC <- (airquality$Temp - 32) * 5 / 9
+
+plot(airquality$TempC, airquality$Ozone,
+  pch = 16,
+  xlab = "Temperature (degrees Celsius)", ylab = "Ozone (ppb)"
+)
+```
+
+There is a **positive association** between `TempC` and `Ozone`: the ozone concentration tends to be higher on warmer days. The relationship
+is only approximately linear: the ozone concentration changes little at low temperatures and increases more
+quickly at high temperatures, where the variability is also larger.
+
+Additionally, we can compute the correlation between these two variables.
+
+```{r}
+cor(airquality$TempC, airquality$Ozone, use = "complete.obs")
+```
+
+The correlation is $0.698$: there is a fairly strong positive linear association between temperature and ozone concentration.
+
+**(c) Fit the simple linear regression model with response `Ozone` and
+explanatory variable `TempC`. Write the estimated regression line and
+interpret the slope $\hat{\beta}_1$.**
+
+```{r}
+fit <- lm(Ozone ~ TempC, data = airquality)
+summary(fit)
+```
+
+The estimated regression line is
+$$\hat{\mu} = -69.28 + 4.37 \times \texttt{TempC}.$$
+
+*Interpretation of the slope*: for a one-degree Celsius increase in temperature, the estimated *mean* ozone concentration increases by $4.37$ ppb.
+
+**Remark**: `lm` automatically removes the $37$ days with a missing value of `Ozone`, so the model is fitted on $153 - 37 = 116$ days.
+
+**(d) Is the temperature related to the ozone concentration? Test
+$H_0: \beta_1 = 0$ with significance level $0.05$, and report the
+$95\%$ confidence interval for $\beta_1$.**
+
+The hypotheses are
+$$H_0: \beta_1 = 0 \qquad \text{vs} \qquad H_a: \beta_1 \neq 0.$$
+
+The results of the test are in the row `TempC` of `summary(fit)`:
+$$t_{\text{obs}} = \frac{\hat{\beta}_1 - 0}{\text{s.e.}(\hat{\beta}_1)} = \frac{4.3717}{0.4196} = 10.42,$$
+with $n - 2 = 114$ degrees of freedom, and the P-value is smaller than $2 \times 10^{-16}$. Since the P-value is smaller than $0.05$, we **reject $H_0$**:
+the temperature is related to the ozone concentration.
+
+```{r}
+confint(fit) # 95% by default
+```
+
+The $95\%$ confidence interval for $\beta_1$ is $(3.54,\ 5.20)$. It does not contain $0$, consistently with the test.
+
+**(e) Compute the predicted ozone concentration on a day with a maximum
+temperature of $25$ degrees Celsius, and on a day with $15$ degrees.
+Is the second prediction reasonable? Why?**
+
+```{r}
+new_days <- data.frame(TempC = c(25, 15))
+predict(fit, newdata = new_days)
+```
+
+The predicted ozone concentration is $40.01$ ppb at $25$ degrees and $-3.70$ ppb at $15$ degrees.
+
+This corresponds to computing:
+
+```{r}
+coefficients(fit) %*% c(1, 25) 
+coefficients(fit) %*% c(1, 15)
+```
+
+**Attention**: "1" is the first element of the vector of the explanatory variables, which corresponds to the intercept.
+
+The second prediction is **not reasonable**, because the ozone concentration cannot be negative. At low temperatures the
+line does not describe the data well: the ozone concentration does not keep decreasing linearly, as seen in the
+scatterplot of point (b). Moreover, very few days in the data have such a low temperature.
+
+**(f) Report the value of $R^2$ and interpret it.**
+
+```{r}
+summary(fit)$r.squared
+```
+
+$R^2 = 0.488$ (`Multiple R-squared` in the output of `summary(fit)`): the temperature explains about $48.8\%$ of the variability of the ozone concentration.
+
+**(g) Add `Wind` to the model. Is the effect of `Wind` statistically
+significant? Justify your answer and interpret its coefficient.**
+
+```{r}
+fit2 <- lm(Ozone ~ TempC + Wind, data = airquality)
+summary(fit2)
+```
+
+We test $H_0: \beta_2 = 0$ vs $H_a: \beta_2 \neq 0$, where $\beta_2$ is the coefficient of `Wind`. In the row `Wind`,
+$t_{\text{obs}} = -4.61$ and the P-value is $1.08 \times 10^{-5}$. Since the P-value is smaller than $0.05$, we reject $H_0$: the effect of `Wind` is
+**statistically significant**, keeping the temperature fixed.
+
+*Interpretation of the coefficient* $\hat{\beta}_2 = -3.06$: for a one-mile-per-hour increase in wind speed, the
+estimated mean ozone concentration decreases by $3.06$ ppb, keeping the temperature fixed.

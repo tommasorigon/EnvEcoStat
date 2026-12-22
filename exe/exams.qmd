@@ -32,8 +32,8 @@ editor_options:
 
 ## [Homepage](../index.html)
 
-The [solution]{.blue} of each exam, if available, is in a separate **R** script, linked
-from the title of the exercise itself.
+The [solutions]{.blue} of each exam, if available, are linked next to the exam
+itself.
 
 ## Exam
 
@@ -48,7 +48,9 @@ consult the **R** documentation.
 :::
 
 A [mock exam](../exams/mock_exam.html) ([PDF](../exams/mock_exam.pdf))
-shows the structure of the exam and the kind of questions.
+shows the structure of the exam and the kind of questions. Its
+[solutions](../exams/mock_exam_solutions.html)
+([PDF](../exams/mock_exam_solutions.pdf)) are also available.
 
 | Date            | Exam                          |
 |------------------|-------------------------------|
