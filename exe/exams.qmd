@@ -45,6 +45,10 @@ some of the questions.
 ::: callout-tip
 During the exam it is legitimate --- indeed, strongly recommended --- to
 consult the **R** documentation.
+
+The **R** scripts of Prof. Rigon's lectures will also be provided during the
+exam. They will be useful only if you have carefully studied the lectures and
+know where to find the commands you need.
 :::
 
 | Date | Exam | Solutions |
