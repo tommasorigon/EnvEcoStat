@@ -167,7 +167,8 @@ months is the ozone concentration higher?**
 sum(is.na(airquality$Ozone)) # Number of missing values
 ```
 
-There are $37$ missing values. To compute the means, we ignore them with the option `na.rm = TRUE`.
+There are $37$ missing values. To compute the means, we ignore them with the option `na.rm = TRUE`
+(see [Unit C](https://tommasorigon.github.io/EnvEcoStat/un_C.html)).
 
 ```{r}
 mean(airquality$Ozone[airquality$Month == 5], na.rm = TRUE) # May
@@ -218,8 +219,11 @@ quickly at high temperatures, where the variability is also larger.
 
 Additionally, we can compute the correlation between these two variables.
 
+Since `cor` returns `NA` if there are missing values, we first remove the days in which `Ozone` is missing.
+
 ```{r}
-cor(airquality$TempC, airquality$Ozone, use = "complete.obs")
+temp_ozone <- na.omit(subset(airquality, select = c(TempC, Ozone)))
+cor(temp_ozone$TempC, temp_ozone$Ozone)
 ```
 
 The correlation is $0.698$: there is a fairly strong positive linear association between temperature and ozone concentration.
@@ -272,11 +276,11 @@ The predicted ozone concentration is $40.01$ ppb at $25$ degrees and $-3.70$ ppb
 This corresponds to computing:
 
 ```{r}
-coefficients(fit) %*% c(1, 25) 
-coefficients(fit) %*% c(1, 15)
+coef(fit)[1] + coef(fit)[2] * 25
+coef(fit)[1] + coef(fit)[2] * 15
 ```
 
-**Attention**: "1" is the first element of the vector of the explanatory variables, which corresponds to the intercept.
+where `coef(fit)[1]` is the intercept and `coef(fit)[2]` is the slope (**R** keeps the label `(Intercept)` in the output).
 
 The second prediction is **not reasonable**, because the ozone concentration cannot be negative. At low temperatures the
 line does not describe the data well: the ozone concentration does not keep decreasing linearly, as seen in the
@@ -284,11 +288,9 @@ scatterplot of point (b). Moreover, very few days in the data have such a low te
 
 **(f) Report the value of $R^2$ and interpret it.**
 
-```{r}
-summary(fit)$r.squared
-```
+The value is reported in the output of `summary(fit)` at point (c), under `Multiple R-squared`.
 
-$R^2 = 0.488$ (`Multiple R-squared` in the output of `summary(fit)`): the temperature explains about $48.8\%$ of the variability of the ozone concentration.
+$R^2 = 0.488$: the temperature explains about $48.8\%$ of the variability of the ozone concentration.
 
 **(g) Add `Wind` to the model. Is the effect of `Wind` statistically
 significant? Justify your answer and interpret its coefficient.**

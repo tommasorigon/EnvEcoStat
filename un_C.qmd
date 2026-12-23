@@ -467,6 +467,33 @@ airquality_ozone <- subset(airquality, subset = Ozone > 100)
 airquality_ozone
 ```
 
+## Missing values and summaries
+
+Functions such as `mean`, `sum` and `max` return `NA` if even a single value is
+missing. The option `na.rm = TRUE` (*remove* the `NA`) excludes the missing values
+from the computation:
+
+```{r}
+mean(airquality$Ozone) # Returns NA
+mean(airquality$Ozone, na.rm = TRUE) # Mean of the available values
+
+# Mean ozone concentration in May
+mean(airquality$Ozone[airquality$Month == "May"], na.rm = TRUE)
+```
+
+::: callout-warning
+Using `na.omit` on the whole `data.frame` may give a [different]{.orange} result,
+because it also removes the days in which `Ozone` is available but another
+variable, here `Solar.R`, is missing:
+
+```{r}
+mean(airquality_no_na$Ozone[airquality_no_na$Month == "May"])
+```
+
+When the interest is in a single variable, `na.rm = TRUE` is preferable: it uses
+all the available values.
+:::
+
 ## Selecting the variables
 
 The command `subset` can be used both to [select the rows]{.orange} (observations) and

@@ -75,7 +75,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="un_C_files/libs/quarto-html/quarto-syntax-highlighting-882f132b49beac8344fe1497d568d70b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="un_C_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="un_C_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="un_C_files/libs/bootstrap/bootstrap-55d66b82bfb7e8363875927e87202f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="un_C_files/libs/bootstrap/bootstrap-af016229f15f1aaf70c8369102ca2f3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <style>html{ scroll-behavior: smooth; }</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
@@ -150,6 +150,7 @@ window.Quarto = {
   <li><a href="#manipulating-a-dataset" id="toc-manipulating-a-dataset" class="nav-link" data-scroll-target="#manipulating-a-dataset">Manipulating a dataset</a></li>
   <li><a href="#missing-values" id="toc-missing-values" class="nav-link" data-scroll-target="#missing-values">Missing values</a></li>
   <li><a href="#handling-missing-data" id="toc-handling-missing-data" class="nav-link" data-scroll-target="#handling-missing-data">Handling missing data</a></li>
+  <li><a href="#missing-values-and-summaries" id="toc-missing-values-and-summaries" class="nav-link" data-scroll-target="#missing-values-and-summaries">Missing values and summaries</a></li>
   <li><a href="#selecting-the-variables" id="toc-selecting-the-variables" class="nav-link" data-scroll-target="#selecting-the-variables">Selecting the variables</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
@@ -669,13 +670,49 @@ NA.4    NA      NA   NA   NA  &lt;NA&gt;  NA       NA       &lt;NA&gt;     &lt;N
 </div>
 </div>
 </section>
+<section id="missing-values-and-summaries" class="level2">
+<h2 class="anchored" data-anchor-id="missing-values-and-summaries">Missing values and summaries</h2>
+<p>Functions such as <code>mean</code>, <code>sum</code> and <code>max</code> return <code>NA</code> if even a single value is missing. The option <code>na.rm = TRUE</code> (<em>remove</em> the <code>NA</code>) excludes the missing values from the computation:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone) <span class="co"># Returns NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="co"># Mean of the available values</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 42.12931</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean ozone concentration in May</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(airquality<span class="sc">$</span>Ozone[airquality<span class="sc">$</span>Month <span class="sc">==</span> <span class="st">"May"</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 23.61538</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Using <code>na.omit</code> on the whole <code>data.frame</code> may give a <span class="orange">different</span> result, because it also removes the days in which <code>Ozone</code> is available but another variable, here <code>Solar.R</code>, is missing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(airquality_no_na<span class="sc">$</span>Ozone[airquality_no_na<span class="sc">$</span>Month <span class="sc">==</span> <span class="st">"May"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 24.125</code></pre>
+</div>
+</div>
+<p>When the interest is in a single variable, <code>na.rm = TRUE</code> is preferable: it uses all the available values.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="selecting-the-variables" class="level2">
 <h2 class="anchored" data-anchor-id="selecting-the-variables">Selecting the variables</h2>
 <p>The command <code>subset</code> can be used both to <span class="orange">select the rows</span> (observations) and to <span class="blue">select the columns</span> (variables).</p>
 <p>In the second case, one can proceed through the option <code>select</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>airquality_pollution <span class="ot">&lt;-</span> <span class="fu">subset</span>(airquality, <span class="at">select =</span> <span class="fu">c</span>(Date, Ozone, Temp, Wind))</span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(airquality_pollution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>airquality_pollution <span class="ot">&lt;-</span> <span class="fu">subset</span>(airquality, <span class="at">select =</span> <span class="fu">c</span>(Date, Ozone, Temp, Wind))</span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(airquality_pollution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        Date Ozone Temp Wind
 1 1973-05-01    41   67  7.4
@@ -688,7 +725,7 @@ NA.4    NA      NA   NA   NA  &lt;NA&gt;  NA       NA       &lt;NA&gt;     &lt;N
 </div>
 <p>Of course it is also possible to select <span class="orange">simultaneously</span> both the rows and the columns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(airquality, <span class="at">subset =</span> Ozone <span class="sc">&gt;</span> <span class="dv">100</span>, <span class="at">select =</span> <span class="fu">c</span>(Date, Ozone, Temp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(airquality, <span class="at">subset =</span> Ozone <span class="sc">&gt;</span> <span class="dv">100</span>, <span class="at">select =</span> <span class="fu">c</span>(Date, Ozone, Temp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          Date Ozone Temp
 30  1973-05-30   115   79
@@ -717,7 +754,7 @@ NA.4    NA      NA   NA   NA  &lt;NA&gt;  NA       NA       &lt;NA&gt;     &lt;N
 <p>After all these operations, the dataset turns out to be much modified with respect to its initial version.</p>
 <p>Running the command <code>str</code> again we indeed obtain that</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(airquality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(airquality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   153 obs. of  9 variables:
  $ Ozone  : int  41 36 12 18 NA 28 23 19 8 NA ...

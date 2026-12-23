@@ -107,6 +107,16 @@ airquality_ozone <- subset(airquality, subset = Ozone > 100)
 airquality_ozone
 
 ## -----------------------------------------------------------------------------
+mean(airquality$Ozone) # Returns NA
+mean(airquality$Ozone, na.rm = TRUE) # Mean of the available values
+
+# Mean ozone concentration in May
+mean(airquality$Ozone[airquality$Month == "May"], na.rm = TRUE)
+
+## -----------------------------------------------------------------------------
+mean(airquality_no_na$Ozone[airquality_no_na$Month == "May"])
+
+## -----------------------------------------------------------------------------
 airquality_pollution <- subset(airquality, select = c(Date, Ozone, Temp, Wind))
 head(airquality_pollution)
 

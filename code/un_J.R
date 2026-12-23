@@ -1,6 +1,12 @@
 ## -----------------------------------------------------------------------------
-path <- "https://stat4ds.rwth-aachen.de/data/Crabs.dat"
-Crabs <- read.table(path, header = TRUE)
+Crabs <- read.table("data/crabs.csv", header = TRUE, sep = ",")
+
+## -----------------------------------------------------------------------------
+#| eval: false
+# path <- "https://tommasorigon.github.io/EnvEcoStat/data/crabs.csv"
+# Crabs <- read.table(path, header = TRUE, sep = ",")
+
+## -----------------------------------------------------------------------------
 str(Crabs)
 
 ## -----------------------------------------------------------------------------
@@ -39,8 +45,14 @@ c(mean(width) - t_quant * sd(width) / sqrt(n), mean(width) + t_quant * sd(width)
 t.test(width, conf.level = 0.95)
 
 ## -----------------------------------------------------------------------------
-path <- "https://stat4ds.rwth-aachen.de/data/Anorexia.dat"
-Anorexia <- read.table(path, header = TRUE)
+Anorexia <- read.table("data/anorexia.csv", header = TRUE, sep = ",")
+
+## -----------------------------------------------------------------------------
+#| eval: false
+# path <- "https://tommasorigon.github.io/EnvEcoStat/data/anorexia.csv"
+# Anorexia <- read.table(path, header = TRUE, sep = ",")
+
+## -----------------------------------------------------------------------------
 change <- Anorexia$after - Anorexia$before # Weight change
 change_cb <- change[Anorexia$therapy == "cb"] # Cognitive behavioural therapy
 

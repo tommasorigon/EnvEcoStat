@@ -93,11 +93,23 @@ How many females attract satellites? How large are female horseshoe crabs? Do
 larger females attract more males?
 :::
 
-The data are on the [website of the book](https://stat4ds.rwth-aachen.de/data/):
+The data come from the [website of the
+book](https://stat4ds.rwth-aachen.de/data/). As done previously, first of all you need to download the file `crabs.csv` and
+save it on your computer. [Link to the file](data/crabs.csv)
 
 ```{r}
-path <- "https://stat4ds.rwth-aachen.de/data/Crabs.dat"
-Crabs <- read.table(path, header = TRUE)
+Crabs <- read.table("data/crabs.csv", header = TRUE, sep = ",")
+```
+
+Alternatively, we can simply obtain them using the link:
+
+```{r}
+#| eval: false
+path <- "https://tommasorigon.github.io/EnvEcoStat/data/crabs.csv"
+Crabs <- read.table(path, header = TRUE, sep = ",")
+```
+
+```{r}
 str(Crabs)
 ```
 
@@ -211,11 +223,22 @@ we would use $z_{1-\alpha/2}$ and $\sigma$ in place of $t_{1-\alpha/2,\,n-1}$ an
 A study compared therapies for $72$ young girls suffering from
 [anorexia]{.orange}. For each girl, the weight (in pounds) is measured before and
 after the therapy. Let us consider the $29$ girls who received the cognitive
-behavioural therapy (`cb`):
+behavioural therapy (`cb`). As before, first of all you need to download the file `anorexia.csv` and
+save it on your computer. [Link to the file](data/anorexia.csv)
 
 ```{r}
-path <- "https://stat4ds.rwth-aachen.de/data/Anorexia.dat"
-Anorexia <- read.table(path, header = TRUE)
+Anorexia <- read.table("data/anorexia.csv", header = TRUE, sep = ",")
+```
+
+Alternatively, we can simply obtain them using the link:
+
+```{r}
+#| eval: false
+path <- "https://tommasorigon.github.io/EnvEcoStat/data/anorexia.csv"
+Anorexia <- read.table(path, header = TRUE, sep = ",")
+```
+
+```{r}
 change <- Anorexia$after - Anorexia$before # Weight change
 change_cb <- change[Anorexia$therapy == "cb"] # Cognitive behavioural therapy
 ```
