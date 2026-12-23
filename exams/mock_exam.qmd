@@ -45,7 +45,8 @@ The time available to the candidate is **2 hours**. The exam covers
 and paper. Write your answers on the [answer sheet]{.orange}: for each
 question, report the relevant numerical results and a [short comment]{.blue}
 in the context of the problem. There is no need to copy the **R** code or the
-plots.
+plots. The **R** scripts of Prof. Rigon's lectures are available during the
+exam.
 
 #### Problem 1 --- A survey on the congestion charge
 
